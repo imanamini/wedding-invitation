@@ -110,38 +110,52 @@ export function Cover({ groom, bride, prompt }: Props) {
             <span className="envelope-seal" dir="ltr">
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
-                  <radialGradient id="wax" cx="38%" cy="30%" r="78%">
-                    <stop offset="0" stopColor="#fffdf8" />
-                    <stop offset="0.55" stopColor="#f3e9da" />
-                    <stop offset="1" stopColor="#d6c3a6" />
+                  <radialGradient id="wax" cx="36%" cy="28%" r="80%">
+                    <stop offset="0" stopColor="#fffefb" />
+                    <stop offset="0.5" stopColor="#f4eadb" />
+                    <stop offset="1" stopColor="#cdb898" />
                   </radialGradient>
-                  <radialGradient id="wax-inner" cx="42%" cy="36%" r="70%">
-                    <stop offset="0" stopColor="#fbf5ea" />
-                    <stop offset="1" stopColor="#eadcc6" />
+                  <radialGradient id="wax-inner" cx="40%" cy="32%" r="75%">
+                    <stop offset="0" stopColor="#fdf8ef" />
+                    <stop offset="1" stopColor="#e6d6bd" />
                   </radialGradient>
+                  <linearGradient id="wax-ring" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#ffffff" />
+                    <stop offset="1" stopColor="#b9a17c" />
+                  </linearGradient>
+                  <filter id="wax-blur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" />
+                  </filter>
                 </defs>
+                <path d="M186.0 100.0Q201.0 124.9 176.1 140.0Q177.8 169.0 148.9 170.8Q136.9 197.2 110.4 185.4Q87.5 203.2 69.5 180.4Q40.9 185.6 35.6 157.0Q7.9 148.3 16.5 120.6Q-4.0 100.0 16.5 79.4Q7.9 51.7 35.6 43.0Q40.9 14.4 69.5 19.6Q87.5 -3.2 110.4 14.6Q136.9 2.8 148.9 29.2Q177.8 31.0 176.1 60.0Q201.0 75.1 186.0 100.0Z" fill="url(#wax)" />
                 <path
-                  d="M100 8c16-5 27 6 41 9 15 3 25 12 29 27 4 13 17 22 16 39-1 15 3 28-6 41-8 12-11 27-26 34-13 6-23 19-40 19-15 0-27-9-40-13-15-5-27-13-32-28-4-13-17-22-16-39 1-15-3-28 6-41 8-12 11-27 26-34 13-6 25-9 42-14z"
-                  fill="url(#wax)"
-                />
-                <circle cx="100" cy="100" r="66" fill="url(#wax-inner)" />
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="66"
-                  fill="none"
-                  stroke="#bfa57f"
-                  strokeOpacity="0.5"
-                  strokeWidth="2.500"
-                />
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="62"
+                  d="M186.0 100.0Q201.0 124.9 176.1 140.0Q177.8 169.0 148.9 170.8Q136.9 197.2 110.4 185.4Q87.5 203.2 69.5 180.4Q40.9 185.6 35.6 157.0Q7.9 148.3 16.5 120.6Q-4.0 100.0 16.5 79.4Q7.9 51.7 35.6 43.0Q40.9 14.4 69.5 19.6Q87.5 -3.2 110.4 14.6Q136.9 2.8 148.9 29.2Q177.8 31.0 176.1 60.0Q201.0 75.1 186.0 100.0Z"
                   fill="none"
                   stroke="#fff"
-                  strokeOpacity="0.8"
-                  strokeWidth="1.500"
+                  strokeOpacity="0.7"
+                  strokeWidth="2"
+                  transform="translate(-1.5 -1.5)"
+                />
+                <circle cx="100" cy="100" r="70" fill="#b9a17c" opacity="0.55" />
+                <circle cx="100" cy="100" r="68" fill="url(#wax-inner)" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="63"
+                  fill="none"
+                  stroke="url(#wax-ring)"
+                  strokeWidth="2.5"
+                  opacity="0.9"
+                />
+                <ellipse
+                  cx="70"
+                  cy="52"
+                  rx="34"
+                  ry="14"
+                  fill="#fff"
+                  opacity="0.75"
+                  transform="rotate(-32 70 52)"
+                  filter="url(#wax-blur)"
                 />
               </svg>
               <span className="envelope-monogram">

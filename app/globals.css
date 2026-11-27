@@ -985,7 +985,7 @@ section {
   top: 52.6%;
   left: 50%;
   display: block;
-  width: min(40%, 190px);
+  width: min(38%, 190px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 6px 9px rgba(91, 63, 34, 0.32))
@@ -1014,10 +1014,13 @@ section {
   font-size: clamp(38px, 12vw, 58px);
   line-height: 1;
   color: #b08a4c;
-  background: linear-gradient(160deg, #d9b871 10%, #9c7434 50%, #cfa95f 90%);
+  background: linear-gradient(160deg, #e6c67c 8%, #a87d38 46%, #dcb866 72%, #8f6a2c 96%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7))
+    drop-shadow(0 2px 1px rgba(92, 66, 24, 0.55))
+    drop-shadow(0 4px 4px rgba(92, 66, 24, 0.22));
 }
 
 .envelope-monogram i {
