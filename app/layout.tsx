@@ -4,6 +4,7 @@ import "@fontsource-variable/markazi-text/wght.css";
 import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/400-italic.css";
 import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/eb-garamond/400.css";
 import "@fontsource/ms-madi/400.css";
@@ -11,16 +12,25 @@ import "./globals.css";
 import { invitation } from "@/lib/invitation";
 
 const title = `${invitation.groom} & ${invitation.bride}`;
-const description = `${invitation.message} — ${invitation.date.weekday} ${invitation.date.day} ${invitation.date.month} ${invitation.date.year}، ${invitation.venue.name}`;
+const description = `We invite you to the wedding of ${invitation.groom} & ${invitation.bride}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(invitation.siteUrl),
   title,
   description,
   openGraph: {
     title,
     description,
     type: "website",
-    images: [invitation.hero.photo],
+    url: "/",
+    siteName: "Wedding Invitation",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.jpg"],
   },
 };
 
@@ -37,6 +47,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" dir="rtl">
+      <head>
+        <link rel="preload" as="image" href="/envelope.webp" type="image/webp" />
+      </head>
       <body>{children}</body>
     </html>
   );

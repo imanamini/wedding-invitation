@@ -4,12 +4,14 @@
  */
 
 export const invitation = {
+  /** آدرس نهایی سایت (برای پیش‌نمایش لینک در تلگرام، واتس‌اپ و ...) */
+  siteUrl: "https://mobina.wedding.imanamini.ir",
+
   groom: "Iman",
   bride: "Mobina",
 
   cover: {
-    subtitle: "Cordially Invites",
-    button: "Open",
+    prompt: "برای باز کردن دعوت‌نامه، لمس کنید",
   },
 
   hero: {

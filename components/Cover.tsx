@@ -1,99 +1,66 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { DriedFlower } from "./decor";
 
-type Props = { groom: string; bride: string; subtitle: string; button: string };
-type Phase = "idle" | "opening" | "away" | "done";
+type Props = { groom: string; bride: string; prompt: string };
+type Phase = "closed" | "opening" | "finished";
 
-const COLORS = ["#b9a08a", "#d9bd8e", "#a08c7f", "#c9a063", "#8d7a6f"];
-const LEAF =
-  "M17 8C8 10 5.900 16.170 3.820 21.340l1.890.660.950-2.300c.480.170.980.300 1.340.300C19 20 22 3 22 3c-1 2-8 2.250-13 3.250S2 11.500 2 13.500s1.750 3.750 1.750 3.750C7 8 17 8 17 8z";
+const COLORS = ["#c9a66b", "#e3cfa4", "#b08d57", "#f1e4c8", "#d8b98a", "#a98a5a"];
+const PIECES = ["left", "right", "top", "bottom"] as const;
 
-/** برگ‌های آرامِ در حال ریزش در پس‌زمینه (مقادیر ثابت تا SSR و کلاینت یکی باشند) */
-const AMBIENT = [
-  { x: 8, size: 14, dur: 21, delay: -3, sway: 24, c: 0 },
-  { x: 17, size: 19, dur: 24, delay: -14, sway: -18, c: 1 },
-  { x: 27, size: 12, dur: 19, delay: -8, sway: 12, c: 2 },
-  { x: 36, size: 22, dur: 26, delay: -20, sway: -26, c: 3 },
-  { x: 45, size: 15, dur: 20, delay: -1, sway: 20, c: 1 },
-  { x: 54, size: 11, dur: 23, delay: -11, sway: -10, c: 0 },
-  { x: 63, size: 20, dur: 25, delay: -17, sway: 28, c: 4 },
-  { x: 71, size: 13, dur: 18, delay: -6, sway: -22, c: 1 },
-  { x: 79, size: 17, dur: 22, delay: -13, sway: 16, c: 2 },
-  { x: 86, size: 23, dur: 26, delay: -22, sway: -14, c: 3 },
-  { x: 92, size: 12, dur: 19, delay: -4, sway: 10, c: 0 },
-  { x: 96, size: 18, dur: 24, delay: -9, sway: -24, c: 1 },
-];
-
-type Burst = {
+type Bit = {
   id: number;
-  dx: number;
-  dy: number;
-  size: number;
-  color: string;
-  rotStart: number;
-  rotEnd: number;
-  delay: number;
+  round: boolean;
+  style: CSSProperties;
 };
 
-function makeBurst(): Burst[] {
-  return Array.from({ length: 32 }, (_, id) => {
-    const angle = (2 * Math.PI * id) / 32 + (Math.random() - 0.5) * 0.4;
-    const dist = (25 + 60 * Math.random()) * 5;
+const pick = () => COLORS[Math.floor(Math.random() * COLORS.length)];
+
+/** پاشش کاغذرنگی از مرکز (جای مُهر) */
+function makeBurst(): Bit[] {
+  return Array.from({ length: 70 }, (_, id) => {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 300;
     return {
       id,
-      dx: Math.cos(angle) * dist,
-      dy: Math.sin(angle) * dist,
-      size: 10 + 16 * Math.random(),
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      rotStart: (Math.random() - 0.5) * 30,
-      rotEnd: (Math.random() - 0.5) * 360,
-      delay: 0.15 * Math.random(),
+      round: Math.random() < 0.3,
+      style: {
+        "--confetti-color": pick(),
+        "--confetti-x": `${Math.cos(angle) * dist}px`,
+        "--confetti-y": `${Math.sin(angle) * dist - 40}px`,
+        "--confetti-spin": `${(Math.random() - 0.5) * 900}deg`,
+        "--confetti-duration": `${1.1 + Math.random() * 0.8}s`,
+        "--confetti-delay": `${Math.random() * 0.12}s`,
+      } as CSSProperties,
     };
   });
 }
 
-/** صدای زنگ ملایم هنگام باز شدن کارت */
-function chime() {
-  try {
-    const Ctx: typeof AudioContext =
-      window.AudioContext ??
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    const ctx = new Ctx();
-    const t0 = ctx.currentTime;
-    const note = (freq: number, at: number, gain: number, len: number) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, at);
-      g.gain.setValueAtTime(0, t0);
-      g.gain.linearRampToValueAtTime(gain, at + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, at + len);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(at);
-      osc.stop(at + len);
-    };
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
-      note(f, t0 + 0.1 * i, 0.035 - 0.005 * i, 1.8),
-    );
-    [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) =>
-      note(f, t0 + 1.2 + 0.06 * i, 0.022, 0.6),
-    );
-    window.setTimeout(() => ctx.close().catch(() => {}), 3500);
-  } catch {
-    /* بدون صدا ادامه می‌دهیم */
-  }
+/** بارش کاغذرنگی از بالای صفحه */
+function makeRain(): Bit[] {
+  return Array.from({ length: 64 }, (_, id) => ({
+    id,
+    round: Math.random() < 0.3,
+    style: {
+      left: `${Math.random() * 100}%`,
+      "--confetti-color": pick(),
+      "--confetti-drift": `${(Math.random() - 0.5) * 130}px`,
+      "--confetti-spin": `${(Math.random() - 0.5) * 1000}deg`,
+      "--confetti-duration": `${2.1 + Math.random() * 0.8}s`,
+      "--confetti-delay": `${0.25 + Math.random() * 0.7}s`,
+    } as CSSProperties,
+  }));
 }
 
-export function Cover({ groom, bride, subtitle, button }: Props) {
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [burst, setBurst] = useState<Burst[]>([]);
+export function Cover({ groom, bride, prompt }: Props) {
+  const [phase, setPhase] = useState<Phase>("closed");
+  const [confetti, setConfetti] = useState<{ burst: Bit[]; rain: Bit[] } | null>(
+    null,
+  );
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("locked", phase !== "done");
+    document.documentElement.classList.toggle("locked", phase !== "finished");
     return () => document.documentElement.classList.remove("locked");
   }, [phase]);
 
@@ -104,111 +71,107 @@ export function Cover({ groom, bride, subtitle, button }: Props) {
     return () => t.forEach((id) => window.clearTimeout(id));
   }, []);
 
-  if (phase === "done") return null;
-
   const open = () => {
-    if (phase !== "idle") return;
+    if (phase !== "closed") return;
     // رویداد داخل همین کلیک فرستاده می‌شود تا مرورگر اجازه‌ی پخش موسیقی بدهد
     document.documentElement.dataset.opened = "1";
     window.dispatchEvent(new Event("invitation:open"));
-    chime();
     setPhase("opening");
+    setConfetti({ burst: makeBurst(), rain: makeRain() });
     timers.current.push(
-      window.setTimeout(() => {
-        setBurst(makeBurst());
-        setPhase("away");
-      }, 500),
-      window.setTimeout(() => setPhase("done"), 1400),
+      window.setTimeout(() => setPhase("finished"), 1250),
+      window.setTimeout(() => setConfetti(null), 4200),
     );
   };
 
   return (
-    <div className={`cover cover--${phase}`} dir="ltr">
-      <div className="petals" aria-hidden="true">
-        {AMBIENT.map((p, i) => (
-          <svg
-            key={i}
-            viewBox="0 0 24 24"
-            style={
-              {
-                left: `${p.x}%`,
-                width: p.size,
-                height: p.size,
-                color: COLORS[p.c],
-                animationDuration: `${p.dur}s`,
-                animationDelay: `${p.delay}s`,
-                "--sway": `${p.sway}px`,
-              } as CSSProperties
-            }
-          >
-            <path d={LEAF} fill="currentColor" />
-          </svg>
-        ))}
-      </div>
-
-      {burst.length > 0 && (
-        <div className="burst" aria-hidden="true">
-          {burst.map((b) => (
-            <svg
-              key={b.id}
-              viewBox="0 0 24 24"
-              style={
-                {
-                  width: b.size,
-                  height: b.size,
-                  color: b.color,
-                  animationDelay: `${b.delay}s`,
-                  "--dx": `${b.dx}px`,
-                  "--dy": `${b.dy}px`,
-                  "--rot-start": `${b.rotStart}deg`,
-                  "--rot-end": `${b.rotEnd}deg`,
-                } as CSSProperties
-              }
-            >
-              <path d={LEAF} fill="currentColor" />
-            </svg>
-          ))}
-        </div>
-      )}
-
-      <div className="cover-card">
-        <DriedFlower className="cover-flower cover-flower--l" seed={5} />
-        <DriedFlower className="cover-flower cover-flower--r" seed={17} />
-
-        <span className="cover-seal" aria-hidden="true">
-          <span className="cover-heart">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 20.500s-7.500-4.700-7.500-10.200A4.300 4.300 0 0 1 12 7.700a4.300 4.300 0 0 1 7.500 2.600c0 5.500-7.500 10.200-7.500 10.200z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
-          {phase !== "idle" && <span className="cover-ring" />}
-        </span>
-
-        <p className="cover-names">
-          <span>{groom}</span>
-          <span className="cover-amp">&amp;</span>
-          <span>{bride}</span>
-        </p>
-
-        <div className="ornament ornament--cover" aria-hidden="true">
-          <span />❦<span />
-        </div>
-
-        <p className="cover-sub">{subtitle}</p>
-
+    <>
+      {phase !== "finished" && (
         <button
           type="button"
-          className="cover-open"
+          className={`envelope envelope--${phase}`}
           onClick={open}
-          aria-busy={phase !== "idle"}
+          aria-label={prompt}
           autoFocus
         >
-          {button}
+          <span className="envelope-backdrop" />
+          <span className="envelope-art">
+            {PIECES.map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={p}
+                className={`envelope-piece envelope-piece--${p}`}
+                src="/envelope.webp"
+                alt=""
+                draggable={false}
+              />
+            ))}
+
+            <span className="envelope-seal" dir="ltr">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <radialGradient id="wax" cx="38%" cy="30%" r="78%">
+                    <stop offset="0" stopColor="#fffdf8" />
+                    <stop offset="0.55" stopColor="#f3e9da" />
+                    <stop offset="1" stopColor="#d6c3a6" />
+                  </radialGradient>
+                  <radialGradient id="wax-inner" cx="42%" cy="36%" r="70%">
+                    <stop offset="0" stopColor="#fbf5ea" />
+                    <stop offset="1" stopColor="#eadcc6" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M100 8c16-5 27 6 41 9 15 3 25 12 29 27 4 13 17 22 16 39-1 15 3 28-6 41-8 12-11 27-26 34-13 6-23 19-40 19-15 0-27-9-40-13-15-5-27-13-32-28-4-13-17-22-16-39 1-15-3-28 6-41 8-12 11-27 26-34 13-6 25-9 42-14z"
+                  fill="url(#wax)"
+                />
+                <circle cx="100" cy="100" r="66" fill="url(#wax-inner)" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="66"
+                  fill="none"
+                  stroke="#bfa57f"
+                  strokeOpacity="0.5"
+                  strokeWidth="2.500"
+                />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="62"
+                  fill="none"
+                  stroke="#fff"
+                  strokeOpacity="0.8"
+                  strokeWidth="1.500"
+                />
+              </svg>
+              <span className="envelope-monogram">
+                {groom.charAt(0)}
+                <i>&amp;</i>
+                {bride.charAt(0)}
+              </span>
+            </span>
+
+            <span className="envelope-prompt" dir="rtl">
+              {prompt}
+            </span>
+          </span>
         </button>
-      </div>
-    </div>
+      )}
+
+      {confetti && (
+        <div className="confetti" aria-hidden="true">
+          <div className="confetti-burst">
+            {confetti.burst.map((b) => (
+              <span key={b.id} className={b.round ? "is-round" : ""} style={b.style} />
+            ))}
+          </div>
+          <div className="confetti-rain">
+            {confetti.rain.map((b) => (
+              <span key={b.id} className={b.round ? "is-round" : ""} style={b.style} />
+            ))}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

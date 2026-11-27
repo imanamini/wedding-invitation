@@ -29,8 +29,7 @@ export default function Page() {
       <Cover
         groom={inv.groom}
         bride={inv.bride}
-        subtitle={inv.cover.subtitle}
-        button={inv.cover.button}
+        prompt={inv.cover.prompt}
       />
 
       <main className="sheet">
