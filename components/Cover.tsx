@@ -96,6 +96,7 @@ export function Cover({ groom, bride, prompt }: Props) {
         >
           <span className="envelope-backdrop" />
           <span className="envelope-art">
+           <span className="envelope-canvas">
             {PIECES.map((p) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -168,6 +169,7 @@ export function Cover({ groom, bride, prompt }: Props) {
             <span className="envelope-prompt" dir="rtl">
               {prompt}
             </span>
+           </span>
           </span>
         </button>
       )}
