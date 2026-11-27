@@ -28,48 +28,73 @@ const gray = (v) => {
 /** لایه‌ها به ترتیب ارتفاع: پایین‌ترها اول کشیده می‌شوند */
 const layers = { stems: [], leaves: [], low: [], mid: [], high: [], top: [] };
 
+/** گلبرگ نوک‌تیز؛ لبه‌ی تیره‌تر = شیار بین گلبرگ‌ها */
 const petal = (layer, cx, cy, r, w, rot, h) => {
-  // گلبرگ پهن با نوک گرد؛ لبه‌ی تیره‌تر = شیار بین گلبرگ‌ها
-  const d = `M0 0C${f(-w * 0.9)} ${f(-r * 0.25)} ${f(-w * 1.25)} ${f(-r * 0.8)} ${f(-w * 0.55)} ${f(-r * 0.98)}Q0 ${f(-r * 1.1)} ${f(w * 0.55)} ${f(-r * 0.98)}C${f(w * 1.25)} ${f(-r * 0.8)} ${f(w * 0.9)} ${f(-r * 0.25)} 0 0Z`;
+  const d = `M0 0C${f(-w)} ${f(-r * 0.28)} ${f(-w * 1.15)} ${f(-r * 0.78)} 0 ${f(-r)}C${f(w * 1.15)} ${f(-r * 0.78)} ${f(w)} ${f(-r * 0.28)} 0 0Z`;
+  const tf = `transform="translate(${f(cx)} ${f(cy)}) rotate(${f(rot)})"`;
   layers[layer].push(
-    `<path d="${d}" transform="translate(${f(cx)} ${f(cy)}) rotate(${f(rot)})" fill="${gray(h)}" stroke="${gray(h * 0.38)}" stroke-width="1.1"/>`,
+    `<path d="${d}" ${tf} fill="${gray(h)}" stroke="${gray(h * 0.36)}" stroke-width="0.8"/>` +
+      (r > 9 ? `<path d="M0 ${f(-r * 0.25)}L0 ${f(-r * 0.8)}" ${tf} stroke="${gray(h * 0.7)}" stroke-width="0.7" fill="none"/>` : ""),
   );
 };
 
-/** گل پُرپَر (شبیه گل صدتومانی) */
+/** پرچم‌های وسط گل: یک گوی کوچک با حلقه‌ای از دانه‌ها */
+const stamens = (cx, cy, r) => {
+  const n = Math.max(5, Math.round(r * 1.6));
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n;
+    layers.top.push(`<circle cx="${f(cx + Math.cos(a) * r * 0.62)}" cy="${f(cy + Math.sin(a) * r * 0.62)}" r="${f(Math.max(0.9, r * 0.2))}" fill="#fff"/>`);
+  }
+  layers.top.push(`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.42)}" fill="#fff" stroke="${gray(0.5)}" stroke-width="0.5"/>`);
+};
+
+/** گل پُرپَر وسط دسته‌گل */
 const peony = (cx, cy, r, rot = 0) => {
   const ring = (layer, n, rr, h, off) => {
     for (let i = 0; i < n; i++)
-      petal(layer, cx, cy, rr * (0.94 + rnd() * 0.12), (rr * 2.9) / n, rot + off + (360 / n) * i + (rnd() - 0.5) * 8, h);
+      petal(layer, cx, cy, rr * (0.9 + rnd() * 0.2), (rr * 2.5) / n, rot + off + (360 / n) * i + (rnd() - 0.5) * 12, h);
   };
-  ring("low", 9, r, 0.5, 0);
-  ring("mid", 8, r * 0.76, 0.66, 20);
-  ring("high", 6, r * 0.52, 0.82, 8);
-  ring("top", 5, r * 0.3, 0.95, 30);
-  layers.top.push(`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.09)}" fill="#fff" stroke="${gray(0.45)}" stroke-width="0.8"/>`);
+  ring("low", 11, r, 0.46, 0);
+  ring("low", 10, r * 0.86, 0.56, 17);
+  ring("mid", 9, r * 0.7, 0.66, 5);
+  ring("mid", 8, r * 0.55, 0.76, 24);
+  ring("high", 6, r * 0.4, 0.86, 10);
+  stamens(cx, cy, r * 0.2);
 };
 
-/** شکوفه‌ی پنج‌پر کوچک */
+/** گل بازِ پنج یا شش‌پر با پرچم */
 const blossom = (cx, cy, r, rot = rnd() * 72) => {
-  for (let i = 0; i < 5; i++) petal("mid", cx, cy, r, r * 0.52, rot + 72 * i, 0.62);
-  layers.high.push(`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.24)}" fill="${gray(0.95)}" stroke="${gray(0.4)}" stroke-width="0.7"/>`);
+  const n = r > 12 ? 6 : 5;
+  for (let i = 0; i < n; i++) petal("mid", cx, cy, r * (0.93 + rnd() * 0.14), (r * 2.7) / n, rot + (360 / n) * i, 0.62);
+  if (r > 12) for (let i = 0; i < n; i++) petal("high", cx, cy, r * 0.58, (r * 1.7) / n, rot + 30 + (360 / n) * i, 0.78);
+  stamens(cx, cy, Math.max(2.2, r * 0.26));
 };
 
-const leaf = (x, y, len, rot, h = 0.5) => {
+/** برگ کشیده‌ی نوک‌تیز با رگبرگ */
+const leaf = (x, y, len, rot, h = 0.48) => {
   const w = len * 0.27;
-  const d = `M0 0C${f(len * 0.25)} ${f(-w * 1.25)} ${f(len * 0.62)} ${f(-w)} ${f(len)} 0C${f(len * 0.62)} ${f(w)} ${f(len * 0.25)} ${f(w * 1.25)} 0 0Z`;
+  const d = `M0 0C${f(len * 0.2)} ${f(-w * 1.5)} ${f(len * 0.55)} ${f(-w * 1.2)} ${f(len)} 0C${f(len * 0.55)} ${f(w * 1.2)} ${f(len * 0.2)} ${f(w * 1.5)} 0 0Z`;
   const tf = `transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"`;
   layers.leaves.push(
-    `<path d="${d}" ${tf} fill="${gray(h)}" stroke="${gray(h * 0.4)}" stroke-width="0.9"/>` +
-      `<path d="M${f(len * 0.06)} 0L${f(len * 0.92)} 0" ${tf} stroke="${gray(h * 0.45)}" stroke-width="1.1" fill="none"/>`,
+    `<path d="${d}" ${tf} fill="${gray(h)}" stroke="${gray(h * 0.4)}" stroke-width="0.7"/>` +
+      `<path d="M${f(len * 0.08)} 0L${f(len * 0.9)} 0" ${tf} stroke="${gray(h * 0.5)}" stroke-width="0.8" fill="none"/>`,
   );
 };
 
-const bud = (x, y, r) =>
-  layers.mid.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${gray(0.7)}" stroke="${gray(0.3)}" stroke-width="0.8"/>`);
+/** خوشه‌ی دانه‌های ریز */
+const berries = (x, y, angle) => {
+  [-26, 0, 26].forEach((da, i) => {
+    const a = rad(angle + da);
+    const l = 7 + (i === 1 ? 3 : 0);
+    const bx = x + Math.cos(a) * l;
+    const by = y + Math.sin(a) * l;
+    layers.stems.push(`<path d="M${f(x)} ${f(y)}L${f(bx)} ${f(by)}" stroke-width="0.9"/>`);
+    layers.mid.push(`<circle cx="${f(bx)}" cy="${f(by)}" r="2.1" fill="${gray(0.78)}" stroke="${gray(0.3)}" stroke-width="0.5"/>`);
+  });
+};
 
-/** شاخه‌ای خمیده با برگ‌های متناوب */
-const spray = (x, y, angle, len, { leafLen = 24, gap = 13, bend = 14, tip = "leaf", width = 2.4 } = {}) => {
+/** شاخه‌ی ظریف با برگ‌های جفتی */
+const spray = (x, y, angle, len, { leafLen = 20, gap = 14, bend = 16, tip = "leaf", width = 1.5 } = {}) => {
   const a = rad(angle);
   const ex = x + Math.cos(a) * len;
   const ey = y + Math.sin(a) * len;
@@ -79,73 +104,79 @@ const spray = (x, y, angle, len, { leafLen = 24, gap = 13, bend = 14, tip = "lea
   layers.stems.push(`<path d="M${f(x)} ${f(y)}Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}" stroke-width="${width}"/>`);
   const n = Math.floor(len / gap);
   for (let i = 1; i <= n; i++) {
-    const t = i / (n + 0.4);
-    if (t < 0.16) continue;
+    const t = i / (n + 0.5);
+    if (t < 0.22) continue;
     const u = 1 - t;
     const px = u * u * x + 2 * u * t * cx + t * t * ex;
     const py = u * u * y + 2 * u * t * cy + t * t * ey;
     const dir = (Math.atan2(2 * u * (cy - y) + 2 * t * (ey - cy), 2 * u * (cx - x) + 2 * t * (ex - cx)) * 180) / Math.PI;
+    const L = leafLen * (1.2 - t * 0.55) * (0.85 + rnd() * 0.3);
     const s = i % 2 ? 1 : -1;
-    leaf(px, py, leafLen * (1.1 - t * 0.5), dir + s * (36 + rnd() * 12));
+    leaf(px, py, L, dir + s * (30 + rnd() * 22));
+    if (rnd() < 0.3) leaf(px, py, L * 0.8, dir - s * (34 + rnd() * 16));
   }
-  if (tip === "blossom") blossom(ex, ey, 9 + rnd() * 3);
-  else if (tip === "bud") bud(ex, ey, 3.4);
-  else leaf(ex, ey, leafLen * 0.75, angle);
+  if (tip === "blossom") blossom(ex, ey, 8 + rnd() * 3);
+  else if (tip === "berries") berries(ex, ey, angle);
+  else leaf(ex, ey, leafLen * 0.85, angle);
 };
 
-/** دسته‌گل؛ dir = 1 یعنی شاخه‌ها رو به پایین باز می‌شوند (بالای پاکت) */
+/** دسته‌گل؛ dir = 1 یعنی شاخه‌ها رو به پایین آویزان‌اند (بالای پاکت) */
 const bouquet = (cx, cy, dir) => {
   const A = (deg) => (dir === 1 ? deg : -deg);
+  // شاخه‌های آویزان و کناری
   [
-    [90, 150, "leaf"], [74, 132, "blossom"], [106, 132, "blossom"], [58, 140, "bud"], [122, 140, "bud"],
-    [42, 128, "leaf"], [138, 128, "leaf"], [26, 146, "blossom"], [154, 146, "blossom"],
-    [10, 160, "leaf"], [170, 160, "leaf"], [-8, 150, "bud"], [188, 150, "bud"],
-    [-24, 118, "leaf"], [204, 118, "leaf"],
-  ].forEach(([ang, len, tip]) => spray(cx, cy + dir * 4, A(ang), len, { tip, leafLen: 24, gap: 12 }));
-  [[-158, 34], [158, 34], [-40, 86], [40, 86], [-118, 74], [118, 74], [0, 118], [-84, 104], [84, 104]].forEach(([dx, dy]) =>
-    blossom(cx + dx, cy + dir * dy, 11 + rnd() * 4),
+    [90, 150, "leaf"], [76, 118, "berries"], [104, 122, "blossom"], [62, 140, "leaf"], [118, 136, "leaf"],
+    [44, 126, "blossom"], [136, 128, "berries"], [28, 150, "leaf"], [152, 152, "leaf"],
+    [12, 156, "berries"], [168, 158, "blossom"], [-4, 146, "leaf"], [184, 148, "leaf"],
+    [-22, 112, "berries"], [202, 114, "leaf"],
+  ].forEach(([ang, len, tip]) =>
+    spray(cx + (rnd() - 0.5) * 14, cy + dir * 6, A(ang + (rnd() - 0.5) * 8), len * (0.9 + rnd() * 0.2), { tip, leafLen: 21, gap: 14, bend: 18 }),
   );
-  peony(cx - 124, cy + dir * 20, 24, 10);
-  peony(cx + 124, cy + dir * 20, 24, 40);
-  peony(cx - 70, cy + dir * 4, 38, 15);
-  peony(cx + 70, cy + dir * 4, 38, 50);
-  peony(cx, cy - dir * 8, 58, 0);
+  [[-150, 44], [150, 44], [-36, 92], [36, 92], [-108, 82], [108, 82], [0, 116], [-70, 108], [70, 108], [-172, 6], [172, 6]].forEach(([dx, dy]) =>
+    blossom(cx + dx, cy + dir * dy, 8 + rnd() * 4),
+  );
+  blossom(cx - 118, cy + dir * 26, 17, 10);
+  blossom(cx + 118, cy + dir * 26, 17, 40);
+  blossom(cx - 74, cy + dir * 2, 25, 15);
+  blossom(cx + 74, cy + dir * 2, 25, 50);
+  peony(cx, cy - dir * 10, 52, 0);
 };
 
-/** ریسه‌ی ظریف کناره‌ها */
+/** ریسه‌ی بلند و ظریف کناره‌ها */
 const vine = (x, top, bottom, lean) => {
-  const steps = 30;
+  const steps = 15;
   const pts = [];
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    pts.push([x + Math.sin(t * Math.PI * 2.4) * 10 + lean * (t - 0.5) * 34, top + (bottom - top) * t]);
+    pts.push([x + Math.sin(t * Math.PI * 2.1 + 0.3) * 13 + lean * (t - 0.5) * 22, top + (bottom - top) * t]);
   }
-  layers.stems.push(`<path d="M${pts.map((p) => `${f(p[0])} ${f(p[1])}`).join("L")}" stroke-width="2.6"/>`);
+  // ساقه‌ی اصلی به صورت منحنی نرم
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    d += `Q${f(x0)} ${f((y0 + y1) / 2)} ${f((x0 + x1) / 2)} ${f((y0 + y1) / 2)}T${f(x1)} ${f(y1)}`;
+  }
+  layers.stems.push(`<path d="${d}" stroke-width="1.9"/>`);
+  const tips = ["blossom", "leaf", "berries", "leaf", "blossom", "berries"];
   pts.forEach(([px, py], i) => {
-    if (i === 0 || i === steps) return;
+    if (i === steps) return;
     const s = i % 2 ? 1 : -1;
-    const up = i < steps * 0.55 ? -90 : 90; // شاخه‌ها از وسط به دو سر باز می‌شوند
-    if (i % 3 === 1) {
-      spray(px, py, up + s * 56, 36 + rnd() * 16, {
-        tip: i % 6 === 1 ? "blossom" : "bud",
-        leafLen: 15,
-        gap: 9,
-        bend: 7,
-        width: 1.8,
-      });
-    } else {
-      leaf(px, py, 20 + rnd() * 7, up + s * (38 + rnd() * 14));
-    }
-    if (i % 7 === 4) blossom(px - s * 5, py, 13);
+    // شاخه‌ها رو به بالا رشد می‌کنند، مثل یک ساقه‌ی واقعی
+    const ang = -90 + s * (40 + rnd() * 24);
+    const len = (i < 2 ? 30 : 42) + rnd() * 26;
+    spray(px, py, ang, len, { tip: tips[i % tips.length], leafLen: 17, gap: 12, bend: 12, width: 1.3 });
+    if (rnd() < 0.55) leaf(px, py, 15 + rnd() * 6, -90 - s * (38 + rnd() * 20));
+    if (i % 4 === 2) blossom(px - s * 6, py + 4, 13 + rnd() * 4);
+    if (i % 5 === 4) berries(px - s * 4, py, -90 - s * 60);
   });
-  spray(pts[0][0], pts[0][1], -90 + lean * 8, 40, { tip: "leaf", leafLen: 17, gap: 9, bend: 5, width: 1.8 });
-  spray(pts[steps][0], pts[steps][1], 90 - lean * 8, 46, { tip: "leaf", leafLen: 17, gap: 9, bend: 5, width: 1.8 });
+  spray(pts[0][0], pts[0][1], -90 + lean * 6, 48, { tip: "leaf", leafLen: 16, gap: 11, bend: 5, width: 1.3 });
 };
 
-bouquet(W / 2, 150, 1);
-bouquet(W / 2, H - 150, -1);
-vine(72, 270, H - 270, -1);
-vine(W - 72, 270, H - 270, 1);
+bouquet(W / 2, 148, 1);
+bouquet(W / 2, H - 148, -1);
+vine(70, 250, H - 215, -1);
+vine(W - 70, 250, H - 215, 1);
 
 const tri = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}Z`;
 const topFlap = tri([[0, 0], APEX, [W, 0]]);
@@ -155,7 +186,7 @@ const line = (pts) => `M${pts.map((p) => p.join(" ")).join("L")}`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <defs>
   <filter id="relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="1.15" result="soft"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="soft"/>
     <feColorMatrix in="soft" type="luminanceToAlpha" result="height"/>
     <feDiffuseLighting in="height" surfaceScale="8" diffuseConstant="1.22" lighting-color="#f0e4d3" result="diffuse">
       <feDistantLight azimuth="232" elevation="55"/>
@@ -184,7 +215,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect width="${W}" height="${H}" fill="#000"/>
   <path d="${bottomFlap}" fill="${gray(0.07)}"/>
   <path d="${topFlap}" fill="${gray(0.15)}"/>
-  <g fill="none" stroke="${gray(0.5)}" stroke-linecap="round" stroke-linejoin="round">${layers.stems.join("")}</g>
+  <g fill="none" stroke="${gray(0.55)}" stroke-linecap="round" stroke-linejoin="round">${layers.stems.join("")}</g>
   ${layers.leaves.join("")}${layers.low.join("")}${layers.mid.join("")}${layers.high.join("")}${layers.top.join("")}
 </g>
 
