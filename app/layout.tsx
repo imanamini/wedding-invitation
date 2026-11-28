@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Wedding Invitation",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: title }],
+    images: [{ url: "/og.jpg?v=2", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.jpg"],
+    images: ["/og.jpg?v=2"],
   },
 };
 
