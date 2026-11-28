@@ -109,56 +109,8 @@ export function Cover({ groom, bride, prompt }: Props) {
             ))}
 
             <span className="envelope-seal" dir="ltr">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <defs>
-                  <radialGradient id="wax" cx="36%" cy="28%" r="80%">
-                    <stop offset="0" stopColor="#fffefb" />
-                    <stop offset="0.5" stopColor="#f4eadb" />
-                    <stop offset="1" stopColor="#cdb898" />
-                  </radialGradient>
-                  <radialGradient id="wax-inner" cx="40%" cy="32%" r="75%">
-                    <stop offset="0" stopColor="#fdf8ef" />
-                    <stop offset="1" stopColor="#e6d6bd" />
-                  </radialGradient>
-                  <linearGradient id="wax-ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#ffffff" />
-                    <stop offset="1" stopColor="#b9a17c" />
-                  </linearGradient>
-                  <filter id="wax-blur" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="5" />
-                  </filter>
-                </defs>
-                <path d="M186.0 100.0Q201.0 124.9 176.1 140.0Q177.8 169.0 148.9 170.8Q136.9 197.2 110.4 185.4Q87.5 203.2 69.5 180.4Q40.9 185.6 35.6 157.0Q7.9 148.3 16.5 120.6Q-4.0 100.0 16.5 79.4Q7.9 51.7 35.6 43.0Q40.9 14.4 69.5 19.6Q87.5 -3.2 110.4 14.6Q136.9 2.8 148.9 29.2Q177.8 31.0 176.1 60.0Q201.0 75.1 186.0 100.0Z" fill="url(#wax)" />
-                <path
-                  d="M186.0 100.0Q201.0 124.9 176.1 140.0Q177.8 169.0 148.9 170.8Q136.9 197.2 110.4 185.4Q87.5 203.2 69.5 180.4Q40.9 185.6 35.6 157.0Q7.9 148.3 16.5 120.6Q-4.0 100.0 16.5 79.4Q7.9 51.7 35.6 43.0Q40.9 14.4 69.5 19.6Q87.5 -3.2 110.4 14.6Q136.9 2.8 148.9 29.2Q177.8 31.0 176.1 60.0Q201.0 75.1 186.0 100.0Z"
-                  fill="none"
-                  stroke="#fff"
-                  strokeOpacity="0.7"
-                  strokeWidth="2"
-                  transform="translate(-1.5 -1.5)"
-                />
-                <circle cx="100" cy="100" r="70" fill="#b9a17c" opacity="0.55" />
-                <circle cx="100" cy="100" r="68" fill="url(#wax-inner)" />
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="63"
-                  fill="none"
-                  stroke="url(#wax-ring)"
-                  strokeWidth="2.5"
-                  opacity="0.9"
-                />
-                <ellipse
-                  cx="70"
-                  cy="52"
-                  rx="34"
-                  ry="14"
-                  fill="#fff"
-                  opacity="0.75"
-                  transform="rotate(-32 70 52)"
-                  filter="url(#wax-blur)"
-                />
-              </svg>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/decor/envelope-seal.webp" alt="" draggable={false} />
               <span className="envelope-monogram">
                 {groom.charAt(0)}
                 <i>&amp;</i>
