@@ -241,20 +241,22 @@ section {
 .seal {
   position: absolute;
   z-index: 3;
-  right: -11%;
-  bottom: 7%;
-  width: 24%;
-  filter: drop-shadow(0 4px 6px rgba(80, 60, 45, 0.35));
+  right: -12%;
+  bottom: 6%;
+  width: 25%;
+  height: auto;
+  filter: drop-shadow(0 5px 7px rgba(80, 60, 45, 0.38));
   transform: rotate(4.5deg);
 }
 
 .hero-flower {
   position: absolute;
   z-index: 3;
-  left: -19%;
-  bottom: -9%;
-  width: 44%;
-  transform: rotate(-9deg);
+  left: -24%;
+  bottom: -10%;
+  width: 50%;
+  height: auto;
+  transform: rotate(-12deg);
   filter: drop-shadow(2px 5px 5px rgba(80, 60, 45, 0.22));
 }
 
@@ -511,16 +513,18 @@ section {
 }
 
 .card-leaf {
-  left: -20%;
+  left: -21%;
   bottom: 3%;
-  width: 31%;
+  width: 34%;
+  height: auto;
 }
 
 .card-flower {
-  right: -15%;
-  bottom: -4%;
-  width: 29%;
-  transform: rotate(7deg);
+  right: -17%;
+  bottom: -5%;
+  width: 36%;
+  height: auto;
+  transform: scaleX(-1) rotate(-6deg);
 }
 
 /* ───────────── مسیریابی ───────────── */
