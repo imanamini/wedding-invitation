@@ -9,14 +9,14 @@ const fa = (n: number, pad = 1) =>
     .replace(/\d/g, (d) => FA[+d]);
 
 type Props = {
-  /** زمان شروع و پایان مراسم (ISO با منطقه‌ی زمانی) */
+  /** Event start and end times (ISO with time zone) */
   start: string;
   end: string;
   title: string;
   location: string;
 };
 
-/** شمارش معکوس زنده تا لحظه‌ی شروع جشن + دکمه‌ی افزودن به تقویم */
+/** Live countdown to the start of the celebration plus an add-to-calendar button */
 export function Countdown({ start, end, title, location }: Props) {
   const [now, setNow] = useState<number | null>(null);
 

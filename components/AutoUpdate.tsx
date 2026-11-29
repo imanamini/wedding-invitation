@@ -1,10 +1,10 @@
 /**
- * گیت‌هاب پیجز و ابرآروان HTML را کش می‌کنند (و مرورگرهای داخل تلگرام/اینستاگرام گاهی بیشتر)،
- * پس مهمان ممکن است بعد از دیپلوی هنوز نسخه‌ی قبلی را ببیند.
- * این اسکریپت کوچک مستقیم داخل HTML قرار می‌گیرد (نه در باندل جاوااسکریپت) تا حتی اگر
- * HTML کهنه به فایل‌های JS حذف‌شده‌ی بیلد قبلی اشاره کند هم کار کند. هنگام باز شدن صفحه و
- * هر بار که کاربر به تب برمی‌گردد version.json را بدون کش می‌خواند و اگر نسخه‌ی جدیدتری
- * منتشر شده باشد، صفحه را با پارامتر ?v= تازه می‌کند تا کش مرورگر و CDN دور زده شود.
+ * Hosts, CDNs and in-app browsers (Telegram, Instagram) may cache the HTML, so a guest
+ * can still see the previous version after a deploy.
+ * This small script is inlined into the HTML (not the JS bundle) so it still runs even if
+ * stale HTML points at JS chunks that a newer build has removed. On page load and whenever
+ * the tab becomes visible again it reads version.json uncached, and if a newer build has
+ * been published it reloads with a ?v= query to bypass the browser and CDN caches.
  */
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID ?? "";
 
@@ -26,7 +26,7 @@ function updater(current: string) {
       .then(function (d) {
         var id = d && d.buildId;
         if (!id || id === current) return;
-        // جلوگیری از حلقه‌ی بی‌نهایت اگر حتی بعد از رفرش هم HTML قدیمی برگشت
+        // Avoid an endless loop if the reload still returns the old HTML
         try {
           if (sessionStorage.getItem(KEY) === id) return;
           sessionStorage.setItem(KEY, id);
@@ -45,7 +45,7 @@ function updater(current: string) {
   check();
   document.addEventListener("visibilitychange", check);
   addEventListener("pageshow", function (e) {
-    if (e.persisted) check(); // بازگشت از bfcache
+    if (e.persisted) check(); // Restored from the bfcache
   });
 }
 

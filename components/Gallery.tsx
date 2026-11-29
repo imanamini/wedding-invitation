@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const VISIBLE = 4;
 const fa = (n: number) => n.toLocaleString("fa-IR");
-/** نسخه‌ی کوچک عکس برای شبکه‌ی گالری (عکس کامل فقط در لایت‌باکس لود می‌شود) */
+/** Small version of a photo for the gallery grid (the full photo loads only in the lightbox) */
 const thumb = (src: string) => src.replace("/photos/", "/photos/thumbs/");
 
 export function Gallery({ images }: { images: string[] }) {
@@ -29,7 +29,7 @@ export function Gallery({ images }: { images: string[] }) {
       if (e.key === "ArrowLeft") step(-1);
     };
     document.addEventListener("keydown", onKey);
-    // عکس‌های قبلی و بعدی را از قبل لود کن تا ورق زدن بدون مکث باشد
+    // Preload the previous and next photos so swiping has no delay
     for (const d of [1, -1]) {
       const i = (index + d + images.length) % images.length;
       new Image().src = images[i];

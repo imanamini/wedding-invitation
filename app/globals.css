@@ -73,7 +73,7 @@ button {
   outline-offset: 3px;
 }
 
-/* ───────────── صفحه‌ی اصلی ───────────── */
+/* ───────────── Main page ───────────── */
 
 .sheet {
   position: relative;
@@ -110,7 +110,7 @@ section {
   font-style: normal;
 }
 
-/* پس‌زمینه‌های کم‌رنگ */
+/* Faded backgrounds */
 .bg-leaf,
 .bg-manor {
   position: absolute;
@@ -143,7 +143,7 @@ section {
   transform: scaleX(-1) rotate(8deg);
 }
 
-/* ───────────── هیرو ───────────── */
+/* ───────────── Hero ───────────── */
 
 .hero {
   padding-top: clamp(36px, 7vw, 52px);
@@ -260,7 +260,7 @@ section {
   filter: drop-shadow(2px 5px 5px rgba(80, 60, 45, 0.22));
 }
 
-/* ───────────── کارت اطلاعات ───────────── */
+/* ───────────── Details card ───────────── */
 
 .details {
   padding-bottom: clamp(40px, 8vw, 60px);
@@ -314,7 +314,7 @@ section {
   transform: scaleX(-1);
 }
 
-/* تاریخ و ساعت */
+/* Date and time */
 .date {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -366,7 +366,7 @@ section {
   color: var(--ink-strong);
 }
 
-/* مکان */
+/* Venue */
 .venue {
   margin-top: clamp(24px, 6vw, 32px);
   padding-top: clamp(20px, 5vw, 26px);
@@ -397,7 +397,7 @@ section {
   text-wrap: balance;
 }
 
-/* شمارش معکوس */
+/* Countdown */
 .countdown {
   width: min(62%, 250px);
   margin: clamp(26px, 6vw, 36px) auto 0;
@@ -527,7 +527,7 @@ section {
   transform: scaleX(-1) rotate(-6deg);
 }
 
-/* ───────────── مسیریابی ───────────── */
+/* ───────────── Directions ───────────── */
 
 .nav {
   padding-block: clamp(20px, 5vw, 34px) clamp(44px, 9vw, 64px);
@@ -665,7 +665,7 @@ section {
   stroke-linejoin: round;
 }
 
-/* ───────────── گالری ───────────── */
+/* ───────────── Gallery ───────────── */
 
 .gallery {
   padding-bottom: clamp(48px, 10vw, 80px);
@@ -789,7 +789,7 @@ section {
   font-size: 14px;
 }
 
-/* ───────────── فوتر ───────────── */
+/* ───────────── Footer ───────────── */
 
 .footer {
   position: relative;
@@ -816,7 +816,7 @@ section {
   letter-spacing: 0.16em;
 }
 
-/* ───────────── موسیقی ───────────── */
+/* ───────────── Music ───────────── */
 
 .music {
   position: fixed;
@@ -865,7 +865,7 @@ section {
   }
 }
 
-/* ───────────── کاور (پاکت) ───────────── */
+/* ───────────── Cover (envelope) ───────────── */
 
 .envelope {
   position: fixed;
@@ -922,7 +922,7 @@ section {
     box-shadow 0.2s;
 }
 
-/* بوم هم‌نسبت با تصویر پاکت؛ همیشه کل قاب را می‌پوشاند تا برش‌ها دقیقاً روی خط تاها بیفتند */
+/* Canvas with the envelope image's aspect ratio; always covers the frame so the cuts land exactly on the fold lines */
 .envelope-art {
   container-type: size;
 }
@@ -947,8 +947,8 @@ section {
   user-select: none;
   pointer-events: none;
   will-change: transform;
-  /* نسخه‌ی ۴۰ پیکسلی و مات همان تصویر (چندصد بایت، داخل CSS): تا envelope.webp
-     روی اینترنت کند برسد، پاکت با تاها دیده می‌شود نه یک صفحه‌ی خالی */
+  /* A blurred 40px copy of the same image (a few hundred bytes, inlined): on slow
+     connections the envelope and its folds show right away instead of a blank sheet */
   background: #ece1d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 913 1723' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cimage filter='url(%23b)' x='0' y='0' width='100%25' height='100%25' preserveAspectRatio='none' href='data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABwBwCdASooAEsAPsFapU6npSMiJEuw8BgJaWofH6NKGwdBJvcmeFznJreO2Nkc7Wa%2BtN2ZjYUqTJXJcoiaqjtmIxURgAD%2B7/U35gI%2B8uCe9wfomIcqpQm%2BiqJtWqB4mqqwz7jOmUr%2BMqZ22wptNSPVdj6sFGr7221zIpLHdqXf3e6R1llCuzUsXX4EWbpipccGMLuiX7A21t8olHR6UT0hvQNESBH7r6ajwqZOjIUnPYaAdA8CE1SPYKn6nfZbHfxa/BisTmD/syD9OlkjmRVQPf8vGY2xyeX23/1H//gDQwbzcJ3j7BTvjDceqjHOpQ2jOUEqvCbPWAAAAAA='/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
@@ -1089,7 +1089,7 @@ section {
   }
 }
 
-/* کاغذرنگی */
+/* Confetti */
 .confetti,
 .confetti-burst,
 .confetti-rain {
@@ -1176,7 +1176,7 @@ section {
   }
 }
 
-/* ───────────── موبایل‌های باریک ───────────── */
+/* ───────────── Narrow phones ───────────── */
 
 @media (max-width: 520px) {
   .card-leaf {

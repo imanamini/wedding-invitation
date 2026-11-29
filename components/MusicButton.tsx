@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * موسیقی پس‌زمینه: با باز شدن کارت خودکار پخش می‌شود (مثل نمونه: تکرار، صدای ۵۰٪)
- * و با دکمه‌ی شناور قطع/وصل می‌شود. فایل تا باز شدن کارت دانلود نمی‌شود
- * تا پهنای باند اول کار صرف تصاویر صفحه شود. اگر فایل موسیقی پیدا نشود دکمه مخفی می‌ماند.
+ * Background music: starts automatically when the card is opened (looping, 50% volume)
+ * and is toggled with the floating button. The file is not downloaded until the card is
+ * opened, so early bandwidth goes to the page images. The button stays hidden if the file is missing.
  */
 export function MusicButton({ src }: { src: string }) {
   const audio = useRef<HTMLAudioElement>(null);

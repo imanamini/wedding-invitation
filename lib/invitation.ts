@@ -1,10 +1,10 @@
 /**
- * همه‌ی محتوای کارت دعوت اینجاست.
- * برای تغییر متن‌ها، عکس‌ها یا لینک‌های مسیریابی فقط همین فایل را ویرایش کنید.
+ * All content of the invitation card lives here.
+ * To change texts, photos or navigation links, edit only this file.
  */
 
 export const invitation = {
-  /** آدرس نهایی سایت (برای پیش‌نمایش لینک در تلگرام، واتس‌اپ و ...) */
+  /** Final site URL (used for link previews in Telegram, WhatsApp, etc.) */
   siteUrl: "https://mobina.wedding.imanamini.ir",
 
   groom: "Iman",
@@ -31,7 +31,7 @@ export const invitation = {
     timeNote: "از ساعت ۷ شب تا پاسی از شب",
   },
 
-  /** زمان دقیق مراسم برای شمارش معکوس و تقویم (۲۶ آذر ۱۴۰۵، ساعت ۱۹ به وقت تهران) */
+  /** Exact event time for the countdown and calendar (17 Dec 2026, 7 PM Tehran time) */
   event: {
     start: "2026-12-17T19:00:00+03:30",
     end: "2026-12-18T01:00:00+03:30",
@@ -43,7 +43,7 @@ export const invitation = {
     address: "تهران، شهر قدس، بلوار امام‌زاده، پلاک ۳۷",
   },
 
-  /** لینک‌های مسیریابی. اگر لینکی را خالی ("") بگذارید، دکمه‌ی آن نمایش داده نمی‌شود. */
+  /** Navigation links. Leave a link empty ("") to hide its button. */
   navigation: {
     google: "https://maps.app.goo.gl/JSGC4kW5GG9kaLub8",
     neshan: "https://nshn.ir/29_bvh1i_xxdaJ",
@@ -62,12 +62,12 @@ export const invitation = {
   ],
 
   /**
-   * موسیقی پس‌زمینه: فایل mp3 را با نام music.mp3 در پوشه‌ی public بگذارید.
-   * با باز شدن کارت خودکار پخش می‌شود. تا وقتی فایل نباشد، دکمه‌ی موسیقی دیده نمی‌شود.
+   * Background music: put the mp3 file in public/ as music.mp3.
+   * It plays automatically when the card opens. Without the file, the music button stays hidden.
    */
   music: "/music.mp3",
 
-  /** اسکرول خودکار بعد از باز شدن کارت (سرعت: پیکسل بر ثانیه؛ ۰ = خاموش) */
+  /** Auto-scroll after the card opens (speed in pixels per second; 0 = off) */
   autoScrollSpeed: 50,
 };
 

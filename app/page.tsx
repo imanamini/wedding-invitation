@@ -33,7 +33,7 @@ export default function Page() {
       />
 
       <main className="sheet">
-        {/* ───── هیرو ───── */}
+        {/* ───── Hero ───── */}
         <section className="hero">
           <LeafBranch className="bg-leaf bg-leaf--hero" mono="#b9a184" />
           <Manor className="bg-manor" />
@@ -68,7 +68,7 @@ export default function Page() {
           </Reveal>
         </section>
 
-        {/* ───── کارت اطلاعات مراسم ───── */}
+        {/* ───── Event details card ───── */}
         <section className="details">
           <Reveal className="card-wrap">
             <div className="card">
@@ -127,7 +127,7 @@ export default function Page() {
           </Reveal>
         </section>
 
-        {/* ───── مسیریابی ───── */}
+        {/* ───── Directions ───── */}
         {apps.length > 0 && (
           <section className="nav">
             <Reveal>
@@ -162,7 +162,7 @@ export default function Page() {
           </section>
         )}
 
-        {/* ───── گالری ───── */}
+        {/* ───── Gallery ───── */}
         <section className="gallery">
           <LeafBranch className="bg-leaf bg-leaf--gallery" mono="#b9a184" />
           <Reveal>

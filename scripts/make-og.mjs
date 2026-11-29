@@ -1,6 +1,6 @@
-// تصویر پیش‌نمایش لینک (Open Graph) را می‌سازد: عکس + «Iman ♥ Mobina» پایین تصویر.
-// اجرا: node scripts/make-og.mjs <مسیر عکس> [--top=پیکسل برش از بالا] [--title-left=پیکسل] [--title-width=پیکسل]
-// خروجی: public/og.jpg (۱۲۰۰×۶۳۰)
+// Builds the link preview (Open Graph) image: photo + "Iman ♥ Mobina" along the bottom.
+// Usage: node scripts/make-og.mjs <photo path> [--top=crop offset px] [--title-left=px] [--title-width=px]
+// Output: public/og.jpg (1200×630)
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
@@ -19,12 +19,12 @@ const W = 1200;
 const H = 630;
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
-// عکس به عرض ۱۲۰۰ می‌رسد و از ارتفاعِ دلخواه بریده می‌شود
+// The photo is scaled to 1200px wide and cropped at the chosen height
 const scaled = await sharp(src).rotate().resize({ width: W }).toBuffer({ resolveWithObject: true });
 const maxTop = Math.max(0, scaled.info.height - H);
 const top = Math.min(maxTop, Math.max(0, opt("top", Math.round(maxTop / 2))));
 
-// متن «Iman ♥ Mobina» به صورت مسیر برداری (Cormorant Garamond) در og-title.svg ذخیره شده است
+// The "Iman ♥ Mobina" text is stored as vector paths (Cormorant Garamond) in og-title.svg
 const titleWidth = opt("title-width", 560);
 const title = await sharp(root("scripts/og-title.svg"), { density: 300 })
   .resize({ width: titleWidth })

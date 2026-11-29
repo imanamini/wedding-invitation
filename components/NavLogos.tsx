@@ -1,9 +1,9 @@
 import { siWaze } from "simple-icons";
 
 /**
- * لوگوی اپ‌های مسیریابی.
- * گوگل‌مپ، نشان و بلد فایل‌های رسمی داخل public/logos هستند؛
- * ویز از بسته‌ی simple-icons می‌آید.
+ * Logos of the navigation apps.
+ * Google Maps, Neshan and Balad use the official files in public/logos;
+ * Waze comes from the simple-icons package.
  */
 
 type Props = { className?: string };

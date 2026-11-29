@@ -6,16 +6,16 @@ const INTERACTIVE =
   'img, button, a, input, textarea, select, video, audio, [role="dialog"]';
 
 type Props = {
-  /** سرعت اسکرول (پیکسل بر ثانیه) */
+  /** Scroll speed (pixels per second) */
   speed?: number;
-  /** تأخیر شروع بعد از باز شدن کارت (میلی‌ثانیه) */
+  /** Delay before starting after the card opens (milliseconds) */
   startDelay?: number;
 };
 
 /**
- * اسکرول خودکار و آرام صفحه بعد از باز شدن کارت.
- * با لمس، چرخ ماوس یا کیبورد متوقف می‌شود؛ کلیک/لمس روی فضای خالی صفحه
- * آن را دوباره به راه می‌اندازد یا متوقف می‌کند.
+ * Slow automatic page scroll after the card is opened.
+ * Touch, mouse wheel or keyboard input stops it; a click or tap on empty space
+ * toggles it back on or off.
  */
 export function AutoScroll({ speed = 50, startDelay = 2000 }: Props) {
   useEffect(() => {
@@ -87,7 +87,7 @@ export function AutoScroll({ speed = 50, startDelay = 2000 }: Props) {
         pause();
         return;
       }
-      // لمس صفحه خودش pause می‌کند؛ کلیکِ بلافاصله بعدش نباید دوباره resume کند
+      // A touch already pauses; the click that immediately follows must not resume
       if (paused) {
         if (Date.now() - pausedAt > 400) resume();
       } else {

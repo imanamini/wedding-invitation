@@ -1,11 +1,11 @@
-// بعد از next build اجرا می‌شود: شناسه‌ی بیلد را در out/version.json می‌نویسد
-// و مطمئن می‌شود همان شناسه داخل HTML صفحه جاسازی شده باشد.
+// Runs after next build: writes the build id to out/version.json
+// and verifies the same id is embedded in the page HTML.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const buildId = readFileSync(".next/BUILD_ID", "utf8").trim();
 
-// اسکریپت به‌روزرسانی داخل خود HTML است، پس شناسه باید در index.html باشد
+// The update script is inlined in the HTML, so the id must appear in index.html
 const embedded = readFileSync(join("out", "index.html"), "utf8").includes(`"${buildId}"`);
 
 if (!embedded) {

@@ -16,7 +16,7 @@ type Bit = {
 
 const pick = () => COLORS[Math.floor(Math.random() * COLORS.length)];
 
-/** پاشش کاغذرنگی از مرکز (جای مُهر) */
+/** Confetti burst from the center (where the seal is) */
 function makeBurst(): Bit[] {
   return Array.from({ length: 70 }, (_, id) => {
     const angle = Math.random() * Math.PI * 2;
@@ -36,7 +36,7 @@ function makeBurst(): Bit[] {
   });
 }
 
-/** بارش کاغذرنگی از بالای صفحه */
+/** Confetti rain from the top of the screen */
 function makeRain(): Bit[] {
   return Array.from({ length: 64 }, (_, id) => ({
     id,
@@ -73,7 +73,7 @@ export function Cover({ groom, bride, prompt }: Props) {
 
   const open = () => {
     if (phase !== "closed") return;
-    // رویداد داخل همین کلیک فرستاده می‌شود تا مرورگر اجازه‌ی پخش موسیقی بدهد
+    // Dispatched inside this click so the browser allows the music to play
     document.documentElement.dataset.opened = "1";
     window.dispatchEvent(new Event("invitation:open"));
     setPhase("opening");

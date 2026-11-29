@@ -1,4 +1,4 @@
-/* تزئینات کارت — همه به صورت SVG ساخته شده‌اند (بدون فایل تصویری خارجی). */
+/* Card decorations, all drawn as inline SVG (no external image files). */
 
 type SvgProps = { className?: string };
 
@@ -15,7 +15,7 @@ function rng(seed: number) {
 const f = (n: number) => n.toFixed(1);
 const rad = (d: number) => (d * Math.PI) / 180;
 
-/* ───────── شاخه‌ی گل خشک ───────── */
+/* ───────── Dried flower sprig ───────── */
 
 export function DriedFlower({ className }: SvgProps & { seed?: number }) {
   return (
@@ -33,12 +33,12 @@ export function DriedFlower({ className }: SvgProps & { seed?: number }) {
   );
 }
 
-/* ───────── شاخه‌ی برگ ───────── */
+/* ───────── Leaf branch ───────── */
 
 export function LeafBranch({
   className,
   mono,
-}: SvgProps & { /** رنگ تک‌رنگ برای حالت پس‌زمینه */ mono?: string }) {
+}: SvgProps & { /** Single color used when drawn as a background */ mono?: string }) {
   if (!mono) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -55,7 +55,7 @@ export function LeafBranch({
     );
   }
 
-  // ساقه: منحنی درجه سه از پایین-چپ به بالا-راست
+  // Stem: a cubic curve from bottom-left to top-right
   const P = [
     [22, 352],
     [70, 250],
@@ -154,7 +154,7 @@ export function LeafBranch({
   );
 }
 
-/* ───────── مهر مومی طلایی ───────── */
+/* ───────── Golden wax seal ───────── */
 
 export function WaxSeal({ className }: SvgProps) {
   return (
@@ -171,7 +171,7 @@ export function WaxSeal({ className }: SvgProps) {
   );
 }
 
-/* ───────── عمارت کم‌رنگ پس‌زمینه ───────── */
+/* ───────── Faded background manor ───────── */
 
 export function Manor({ className }: SvgProps) {
   const win = (x: number, y: number, w = 16, h = 34) =>
@@ -188,7 +188,7 @@ export function Manor({ className }: SvgProps) {
       focusable="false"
     >
       <g fill="#7c6a60">
-        {/* بدنه‌ی اصلی */}
+        {/* Main building */}
         <path
           fillRule="evenodd"
           d={
@@ -200,13 +200,13 @@ export function Manor({ className }: SvgProps) {
           }
         />
         <path d="M138 212l162-62 162 62Z" />
-        {/* برج */}
+        {/* Tower */}
         <path
           fillRule="evenodd"
           d={"M270 150V70h60v80Z" + win(292, 90, 16, 36)}
         />
         <path d="M262 72l38-46 38 46Z" />
-        {/* بال‌ها */}
+        {/* Wings */}
         <path
           fillRule="evenodd"
           d={
@@ -225,7 +225,7 @@ export function Manor({ className }: SvgProps) {
           }
         />
         <path d="M442 272l53-30 53 30Z" />
-        {/* سروها */}
+        {/* Cypress trees */}
         <path d={cypress(30, 402, 190, 22)} />
         <path d={cypress(574, 402, 210, 24)} />
         <path d={cypress(122, 402, 120, 16)} />
