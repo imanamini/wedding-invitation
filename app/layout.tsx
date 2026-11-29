@@ -49,11 +49,11 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
+        <AutoUpdate />
         <link rel="preload" as="image" href="/envelope.webp" type="image/webp" />
         <link rel="preload" as="image" href="/decor/envelope-seal.webp" type="image/webp" />
       </head>
       <body>
-        <AutoUpdate />
         {children}
       </body>
     </html>
