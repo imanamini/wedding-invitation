@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const VISIBLE = 4;
 const fa = (n: number) => n.toLocaleString("fa-IR");
+/** نسخه‌ی کوچک عکس برای شبکه‌ی گالری (عکس کامل فقط در لایت‌باکس لود می‌شود) */
+const thumb = (src: string) => src.replace("/photos/", "/photos/thumbs/");
 
 export function Gallery({ images }: { images: string[] }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -20,19 +22,24 @@ export function Gallery({ images }: { images: string[] }) {
   );
 
   useEffect(() => {
-    if (!open) return;
+    if (index === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIndex(null);
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
     document.addEventListener("keydown", onKey);
+    // عکس‌های قبلی و بعدی را از قبل لود کن تا ورق زدن بدون مکث باشد
+    for (const d of [1, -1]) {
+      const i = (index + d + images.length) % images.length;
+      new Image().src = images[i];
+    }
     document.documentElement.classList.add("locked");
     return () => {
       document.removeEventListener("keydown", onKey);
       document.documentElement.classList.remove("locked");
     };
-  }, [open, step]);
+  }, [index, step, images]);
 
   return (
     <>
@@ -46,7 +53,7 @@ export function Gallery({ images }: { images: string[] }) {
               aria-label={`نمایش عکس ${fa(i + 1)}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" loading="lazy" />
+              <img src={thumb(src)} alt="" loading="lazy" decoding="async" />
               {i === VISIBLE - 1 && extra > 0 && (
                 <span className="gallery-more">+{extra}</span>
               )}

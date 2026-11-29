@@ -60,7 +60,6 @@ export default function Page() {
                 <img
                   src={inv.hero.photo}
                   alt={`${inv.groom} و ${inv.bride}`}
-                  fetchPriority="high"
                 />
               </div>
               <WaxSeal className="seal" />

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * موسیقی پس‌زمینه: با باز شدن کارت خودکار پخش می‌شود (مثل نمونه: تکرار، صدای ۵۰٪)
- * و با دکمه‌ی شناور قطع/وصل می‌شود. اگر فایل موسیقی پیدا نشود دکمه مخفی می‌ماند.
+ * و با دکمه‌ی شناور قطع/وصل می‌شود. فایل تا باز شدن کارت دانلود نمی‌شود
+ * تا پهنای باند اول کار صرف تصاویر صفحه شود. اگر فایل موسیقی پیدا نشود دکمه مخفی می‌ماند.
  */
 export function MusicButton({ src }: { src: string }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -36,7 +37,7 @@ export function MusicButton({ src }: { src: string }) {
         ref={audio}
         src={src}
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setAvailable(false)}

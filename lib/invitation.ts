@@ -17,7 +17,7 @@ export const invitation = {
   hero: {
     date: "1405/09/26",
     heading: "You are invited to the wedding of",
-    photo: "/photos/hero.jpg",
+    photo: "/photos/hero.webp",
   },
 
   message: "در شبی که عشق رنگ خاطره می‌گیرد، منتظر دیدارتان هستیم",
@@ -53,12 +53,12 @@ export const invitation = {
 
   galleryTitle: "Photo Gallery",
   gallery: [
-    "/photos/gallery-1.jpg",
-    "/photos/gallery-2.jpg",
-    "/photos/gallery-3.jpg",
-    "/photos/gallery-4.jpg",
-    "/photos/gallery-5.jpg",
-    "/photos/gallery-6.jpg",
+    "/photos/gallery-1.webp",
+    "/photos/gallery-2.webp",
+    "/photos/gallery-3.webp",
+    "/photos/gallery-4.webp",
+    "/photos/gallery-5.webp",
+    "/photos/gallery-6.webp",
   ],
 
   /**
