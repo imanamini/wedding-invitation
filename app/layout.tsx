@@ -10,6 +10,7 @@ import "@fontsource/eb-garamond/400.css";
 import "@fontsource/ms-madi/400.css";
 import "./globals.css";
 import { invitation } from "@/lib/invitation";
+import { AutoUpdate } from "@/components/AutoUpdate";
 
 const title = `${invitation.groom} & ${invitation.bride}`;
 const description = `We invite you to the wedding of ${invitation.groom} & ${invitation.bride}`;
@@ -51,7 +52,10 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/envelope.webp" type="image/webp" />
         <link rel="preload" as="image" href="/decor/envelope-seal.webp" type="image/webp" />
       </head>
-      <body>{children}</body>
+      <body>
+        <AutoUpdate />
+        {children}
+      </body>
     </html>
   );
 }
