@@ -27,8 +27,12 @@ DNS for `imanamini.ir` is managed in ArvanCloud:
 
 | Type  | Name                                | Target                                           | CDN |
 |-------|-------------------------------------|--------------------------------------------------|-----|
-| CNAME | `mobina.wedding`                    | `iman-mobina-wedding.darkube.app` (origin HTTPS) | On  |
+| CNAME | `mobina.wedding`                    | `c11.hamravesh.onhamravesh.ir` (origin HTTPS)    | On  |
 | CNAME | `_acme-challenge.mobina.wedding`    | `qdrdhqda-mr5v-dxyx4h7z.acme-dns.onhamravesh.ir` | Off |
+
+Do not use `iman-mobina-wedding.darkube.app` as the origin: `darkube.app` is
+filtered in Iran, so some ArvanCloud edges resolve it to the filtering IP
+(10.10.34.x) and answer guests with 504. The `.ir` cluster hostname avoids that.
 
 The second record lets Darkube issue and renew its Let's Encrypt certificate
 for the origin. ArvanCloud page rules cache `/_next/static/*`, photos, decor,
