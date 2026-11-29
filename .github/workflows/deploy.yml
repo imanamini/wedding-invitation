@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
@@ -31,14 +31,28 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Prepare artifact
+      # دارکوب (هم‌روش) به برنچ darkube گوش می‌دهد و با هر push ایمیج nginx را می‌سازد و دیپلوی می‌کند
+      - name: Publish to the darkube branch
+        run: |
+          rm -rf publish && mkdir publish
+          cp deploy/Dockerfile deploy/nginx.conf publish/
+          cp -r out publish/site
+          cd publish
+          git init -q -b darkube
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" darkube
+
+      - name: Prepare Pages artifact
         run: touch out/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
-  deploy:
+  pages:
     needs: build
     runs-on: ubuntu-latest
     environment:
