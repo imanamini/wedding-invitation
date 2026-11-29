@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/3ycnfj-vwd_4v.css","style"]
+:HL["/envelope.webp","image",{"type":"image/webp"}]
+:HL["/decor/envelope-seal.webp","image",{"type":"image/webp"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"feb2b25322c4b7d99c2a07e22f049479710baf19","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
